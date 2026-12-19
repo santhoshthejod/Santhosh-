@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTHOSH | SANTHOSH THE JOD</title>
+    <meta name="description" content="Official personal website of Santhosh (SANTHOSH THE JOD). Dream Big. Create Bigger. Become Legendary.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B8860B',
+                            700: '#8A6408'
+                        },
+                        obsidian: {
+                            950: '#040405',
+                            900: '#0A0A0C',
+                            800: '#121216',
+                            700: '#1B1B22'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        heading: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
+
+    <style>
+        /* ==================== BASE & THEME ==================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #040405;
+            color: #F5F5F7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html:not(.dark) body {
+            background-color: #F8F7F4;
+            color: #121216;
+        }
+        html:not(.dark) .surface-card {
+            background-color: #FFFFFF;
+            border-color: rgba(212, 175, 55, 0.4);
+            color: #121216;
+        }
+        html:not(.dark) .surface-alt {
+            background-color: #F0ECE3;
+        }
+        html:not(.dark) .text-muted {
+            color: #52525B;
+        }
+
+        /* ==================== CINEMATIC 3D INTRO SPLASH ==================== */
+        #intro-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #16130a 0%, #040405 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+        }
+        #intro-splash.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .intro-3d-word {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: clamp(2.8rem, 11vw, 7.5rem);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #FFF7CC 0%, #FDE68A 25%, #D4AF37 50%, #B8860B 75%, #FFF7CC 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform-style: preserve-3d;
+            animation:
+                introZoomRotate 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                goldShimmer 2.5s linear infinite;
+            filter: drop-shadow(0 2px 0 #8a6408)
+                    drop-shadow(0 4px 0 #6e4f05)
+                    drop-shadow(0 6px 0 #523b04)
+                    drop-shadow(0 8px 0 #3a2902)
+                    drop-shadow(0 18px 40px rgba(212, 175, 55, 0.55));
+        }
+        @keyframes introZoomRotate {
+            0% {
+                opacity: 0;
+                transform: translateZ(-500px) rotateX(45deg) rotateY(-25deg) scale(0.6);
+            }
+            45% {
+                opacity: 1;
+                transform: translateZ(40px) rotateX(8deg) rotateY(6deg) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateZ(0px) rotateX(0deg) rotateY(0deg) scale(1);
+            }
+        }
+        @keyframes goldShimmer {
+            to { background-position: 250% center; }
+        }
+
+        /* ==================== GOLD TYPOGRAPHY & GLOWS ==================== */
+        .text-3d-gold {
+            background: linear-gradient(135deg, #FFF7CC 0%, #FDE68A 25%, #D4AF37 55%, #B8860B 85%, #FDE68A 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 5s linear infinite;
+            filter: drop-shadow(0 1px 0 #8a6408)
+                    drop-shadow(0 2px 0 #6e4f05)
+                    drop-shadow(0 3px 0 #523b04)
+                    drop-shadow(0 10px 22px rgba(212, 175, 55, 0.35));
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.18), inset 0 0 18px rgba(212, 175, 55, 0.08);
+        }
+        .luxury-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.7);
+            box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.22);
+        }
+
+        /* ==================== 3D PERSPECTIVE TILT ==================== */
+        .perspective-stage {
+            perspective: 1200px;
+            perspective-origin: center center;
+        }
+        .tilt-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+            will-change: transform;
+        }
+        .tilt-3d.is-resetting {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .depth-sm { transform: translateZ(18px); }
+        .depth-md { transform: translateZ(36px); }
+        .depth-lg { transform: translateZ(56px); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #8A6408; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* ==================== TRUE 3D EXTRUDED TEXT ==================== */
+        .ext { position: relative; transform-style: preserve-3d; }
+        .ext-front { background: linear-gradient(120deg, #FFF7CC 0%, #FDE68A 25%, #D4AF37 50%, #B8860B 75%, #FFF7CC 100%); background-size: 250% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: goldShimmer 4s linear infinite; }
+        .ext-back { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+        .intro-3d-word { background: none; -webkit-text-fill-color: initial; filter: none; animation: introZoomRotate 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .depth-lg { transform-style: preserve-3d; }
+        .luxury-card { position: relative; will-change: transform; }
+        .glare { position: relative; }
+        .glare::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 247, 204, 0.26), transparent 55%); }
+        .glare:hover::after { opacity: 1; }
+        .coin { position: relative; width: 10rem; height: 10rem; margin: 0 auto 1.25rem; transform-style: preserve-3d; animation: coinSwing 7s ease-in-out infinite alternate; }
+        .coin > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        @keyframes coinSwing { from { transform: translateZ(40px) rotateY(-38deg); } to { transform: translateZ(40px) rotateY(38deg); } }
+        .shard { position: absolute; width: var(--s); height: var(--s); border-radius: 3px; opacity: 0.35; background: linear-gradient(135deg, #FDE68A, #8A6408); transform: rotate(45deg); transition: translate 0.3s ease-out; }
+        @media (prefers-reduced-motion: reduce) { .coin, .ext-front, .intro-3d-word { animation: none; } .tilt-3d, .luxury-card, .shard { transition: none; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ==================== 1. CINEMATIC 3D INTRO SPLASH ==================== -->
+    <div id="intro-splash" aria-label="Intro Animation">
+        <div id="intro-word" class="intro-3d-word select-none px-4 text-center">SANTHOSH</div>
+        <button id="skip-intro-btn" type="button" class="mt-12 px-5 py-2 rounded-full border border-gold-500/50 bg-black/50 text-gold-300 text-xs font-bold uppercase tracking-[0.2em] hover:bg-gold-500 hover:text-black transition-all">
+            Skip
+        </button>
+    </div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-obsidian-950/80 dark:bg-obsidian-950/80 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 flex items-center justify-center shadow-lg">
+                    <span class="font-display font-black text-black text-sm">SJ</span>
+                </div>
+                <span class="font-display font-bold text-sm sm:text-base tracking-wider text-gold-400">SANTHOSH</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+                <a href="#socials" class="hover:text-gold-400 transition-colors">Socials</a>
+                <a href="#education" class="hover:text-gold-400 transition-colors">Education</a>
+                <a href="#skills" class="hover:text-gold-400 transition-colors">Skills</a>
+                <a href="#gallery" class="hover:text-gold-400 transition-colors">Gallery</a>
+                <a href="#branding" class="hover:text-gold-400 transition-colors">Brand</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode" class="p-2.5 rounded-xl bg-obsidian-800 border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-black transition-all">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-black text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition-all shadow-md">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span>Admin Edit</span>
+                </button>
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-gold-500/30 text-white">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 pt-2 bg-obsidian-900 border-b border-gold-500/20 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-wider">
+            <a href="#about" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">About</a>
+            <a href="#socials" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">Socials</a>
+            <a href="#education" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">Education</a>
+            <a href="#skills" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">Skills</a>
+            <a href="#gallery" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">Gallery</a>
+            <a href="#branding" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400">Brand</a>
+            <a href="#contact" class="p-2.5 rounded-lg bg-obsidian-800 text-neutral-200 hover:text-gold-400 col-span-2 text-center">Contact</a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- ==================== 2. INTERACTIVE 3D HERO SECTION ==================== -->
+        <section id="home" class="relative min-h-[90vh] flex items-center py-16 sm:py-24 overflow-hidden">
+            <!-- Subtle Gold Glow Background -->
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-gold-500/10 blur-[110px]"></div>
+                <div class="absolute bottom-1/4 -right-24 w-96 h-96 rounded-full bg-gold-600/10 blur-[130px]"></div>
+            </div>
+
+            <div id="hero-shards" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Hero 3D Text Stage -->
+                    <div class="lg:col-span-7 text-center lg:text-left perspective-stage">
+                        <div id="hero-3d-card" class="tilt-3d cursor-grab active:cursor-grabbing">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/40 text-gold-400 text-xs font-bold tracking-[0.2em] uppercase mb-6 depth-sm">
+                                <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                                <span id="hero-brand-badge">SANTHOSH THE JOD</span>
+                            </div>
+
+                            <h1 id="hero-name" class="font-display font-black text-4xl sm:text-6xl xl:text-7xl tracking-tight leading-none mb-5 depth-lg">
+                                SANTHOSH
+                            </h1>
+
+                            <p id="hero-tagline" class="font-heading font-bold text-sm sm:text-lg tracking-[0.16em] uppercase mb-5 text-gold-300 depth-md">
+                                DREAM BIG. CREATE BIGGER. BECOME LEGENDARY.
+                            </p>
+
+                            <p id="hero-intro" class="text-sm sm:text-lg text-neutral-300 text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8 depth-sm">
+                                Official digital identity and personal portfolio of Santhosh — B.Com (General) student at Kamaraj College, digital creator, web developer, and technology enthusiast.
+                            </p>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
+                            <a href="#about" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+                                <i data-lucide="user" class="w-4 h-4"></i> About Me
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-obsidian-800 border border-gold-500/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-gold-500/20 transition-all">
+                                <i data-lucide="mail" class="w-4 h-4 text-gold-400"></i> Contact Me
+                            </a>
+                            <button id="toggle-3d-btn" type="button" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-gold-500/15 border border-gold-500/50 text-gold-300 font-bold text-xs uppercase tracking-wider hover:bg-gold-500 hover:text-black transition-all">
+                                <i data-lucide="box" class="w-4 h-4"></i>
+                                <span id="toggle-3d-label">3D View: ON</span>
+                            </button>
+                            <button id="reset-3d-btn" type="button" title="Reset 3D Angle" class="p-3.5 rounded-xl bg-obsidian-800 border border-neutral-700 text-neutral-300 hover:border-gold-500 hover:text-gold-400 transition-all">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quick Social Strip -->
+                        <div id="hero-social-strip" class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5"></div>
+                    </div>
+
+                    <!-- Hero 3D Profile Photo Frame -->
+                    <div class="lg:col-span-5 flex justify-center perspective-stage">
+                        <div id="hero-photo-3d" class="tilt-3d glare relative w-72 h-72 sm:w-[22rem] sm:h-[22rem] md:w-96 md:h-96 rounded-3xl p-1.5 bg-gradient-to-br from-gold-300 via-gold-600 to-black gold-border-glow">
+                            <div class="w-full h-full rounded-[22px] overflow-hidden bg-obsidian-900 flex items-center justify-center">
+                                <img id="hero-profile-img" src="" alt="Santhosh" class="w-full h-full object-cover hidden">
+                                <div id="hero-profile-placeholder" class="text-center p-6 depth-md">
+                                    <div class="w-24 h-24 mx-auto rounded-full border-2 border-gold-500/70 bg-black flex items-center justify-center mb-4">
+                                        <span class="font-display font-black text-3xl text-3d-gold">SJ</span>
+                                    </div>
+                                    <p class="font-bold text-gold-400 text-sm uppercase tracking-widest">SANTHOSH</p>
+                                    <p class="text-xs text-neutral-400 mt-1">Upload photo in Admin Edit</p>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ABOUT ME ==================== -->
+        <section id="about" class="py-20 surface-alt border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 text-3d-gold">About Me</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card">
+                        <div class="flex flex-wrap items-center gap-3 mb-5">
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold uppercase tracking-wider">Santhosh</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-gold-500/20 text-xs font-semibold">SANTHOSH THE JOD</span>
+                        </div>
+                        <p id="about-bio" class="text-sm sm:text-base leading-relaxed text-neutral-300 text-muted">
+                            I am Santhosh, founder of the personal brand SANTHOSH THE JOD. Currently pursuing my Bachelor of Commerce (B.Com General) at Kamaraj College, Thoothukudi District, Tamil Nadu. I am passionate about technology, digital creativity, website development, gaming, content creation, and digital entrepreneurship.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card">
+                        <h3 class="font-display font-bold text-lg text-gold-400 mb-4">Core Interests</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Technology</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Digital Creativity</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Website Development</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Gaming</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Content Creation</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-gold-500/30 text-xs font-semibold text-white">Digital Entrepreneurship</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SOCIAL MEDIA HUB ==================== -->
+        <section id="socials" class="py-20 border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 text-3d-gold">Social Media Hub</h2>
+                </div>
+                <div id="socials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. EDUCATION ==================== -->
+        <section id="education" class="py-20 surface-alt border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 text-3d-gold">Education</h2>
+                </div>
+                <div id="education-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. SKILLS & ACHIEVEMENTS ==================== -->
+        <section id="skills" class="py-20 border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 text-3d-gold">Skills &amp; Achievements</h2>
+                </div>
+
+                <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-14"></div>
+
+                <div class="pt-10 border-t border-gold-500/20">
+                    <h3 class="font-display font-bold text-2xl text-gold-400 mb-6 text-center">My Achievements</h3>
+                    <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. PHOTO GALLERY ==================== -->
+        <section id="gallery" class="py-20 surface-alt border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
+                    <div class="text-center sm:text-left">
+                        <h2 class="font-display font-black text-3xl sm:text-4xl mt-1 text-3d-gold">Photo Gallery</h2>
+                    </div>
+                    <label for="gallery-upload-input" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-400 text-black text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:brightness-110 transition-all shadow-lg">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i> Upload Photo
+                        <input id="gallery-upload-input" type="file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. PERSONAL BRANDING ==================== -->
+        <section id="branding" class="py-20 border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 flex justify-center perspective-stage">
+                        <div id="brand-emblem-3d" class="tilt-3d glare p-10 rounded-3xl bg-gradient-to-br from-obsidian-800 to-black border border-gold-500/40 gold-border-glow text-center w-full max-w-sm">
+                            <svg viewBox="0 0 180 180" class="coin-face" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="90,8 164,50 164,130 90,172 16,130 16,50" stroke="#D4AF37" stroke-width="4" fill="#060607"/>
+                                <polygon points="90,22 152,57 152,123 90,158 28,123 28,57" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+                                <text x="90" y="106" text-anchor="middle" fill="url(#goldBrandGrad)" font-family="Cinzel, serif" font-weight="900" font-size="60">SJ</text>
+                                <defs>
+                                    <linearGradient id="goldBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FDE68A"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#B8860B"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <h3 class="font-display font-black text-2xl text-3d-gold tracking-wider depth-md">SANTHOSH THE JOD</h3>
+                            </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5">
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-3d-gold">SANTHOSH THE JOD</h2>
+                        <p class="text-sm sm:text-base text-neutral-300 text-muted leading-relaxed">
+                            Built on ambition, creativity, and continuous growth. SANTHOSH THE JOD represents a bold digital presence combining commerce knowledge, modern web design, gaming culture, and content creation.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-obsidian-900 surface-card border border-gold-500/30">
+                            <p class="font-display font-bold text-base sm:text-lg text-gold-400 tracking-wider uppercase">"DREAM BIG. CREATE BIGGER. BECOME LEGENDARY."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. CONTACT SECTION (PHOTO CARD BUILDER + MESSAGE) ==================== -->
+        <section id="contact" class="py-20 surface-alt border-t border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 text-3d-gold">Contact Information</h2>
+                </div>
+
+                <!-- Tabs -->
+                <div class="max-w-3xl mx-auto mb-8 flex flex-wrap gap-2 bg-obsidian-900 p-1.5 rounded-2xl border border-gold-500/25">
+                    <button type="button" id="contact-tab-builder" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-gold-600 to-gold-400 text-black transition-all">
+                        + Contact Info &amp; Photo Card
+                    </button>
+                    <button type="button" id="contact-tab-message" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-gold-400 transition-all">
+                        Send Message Form
+                    </button>
+                </div>
+
+                <!-- Tab 1: Photo Upload & Live Contact Card Builder -->
+                <form id="contact-card-form" class="max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/35 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-gold-400">Create / Edit Contact Card</h3>
+                            <p class="text-xs text-neutral-400 mt-0.5">Upload a photo, fill details, and click Submit to add a live column below.</p>
+                        </div>
+                        <span id="cc-edit-badge" class="hidden px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-[10px] font-bold uppercase">Editing</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-black/50 border border-dashed border-gold-500/40">
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden bg-obsidian-800 border border-gold-500/40 flex items-center justify-center shrink-0">
+                            <img id="cc-photo-preview" src="" alt="Preview" class="w-full h-full object-cover hidden">
+                            <i id="cc-photo-icon" data-lucide="image-plus" class="w-7 h-7 text-gold-400"></i>
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <label for="cc-photo-input" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-gold-500 hover:text-black transition-all">
+                                <i data-lucide="upload" class="w-4 h-4"></i> Upload Photo
+                            </label>
+                            <input id="cc-photo-input" type="file" accept="image/*" class="hidden">
+                            <p class="text-[11px] text-neutral-400 mt-1.5">JPG, PNG, or WebP. Live preview updates instantly.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input id="cc-name" type="text" required placeholder="Full Name / Label *" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                        <input id="cc-phone" type="tel" placeholder="Phone Number" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                        <input id="cc-gmail" type="email" placeholder="Business Gmail" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                        <input id="cc-whatsapp" type="text" placeholder="WhatsApp Number" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <input id="cc-instagram" type="text" placeholder="Instagram Handle (e.g. og._.santhosh)" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                    <textarea id="cc-note" rows="2" placeholder="Short note or role..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all inline-flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span id="cc-submit-label">Submit &amp; Create Column</span>
+                        </button>
+                        <button type="button" id="cc-cancel-edit" class="hidden px-5 py-3.5 rounded-xl bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tab 2: Send Message Form -->
+                <form id="contact-form" class="hidden max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/35 shadow-2xl space-y-4">
+                    <h3 class="font-display font-bold text-xl text-gold-400">Send a Direct Message</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                        <input type="email" required placeholder="Your Email" class="w-full px-4 py-3 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <input type="text" required placeholder="Subject" class="w-full px-4 py-3 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                    <textarea rows="4" required placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-black font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition-all inline-flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                    </button>
+                </form>
+
+                <!-- Saved Contact Columns Grid -->
+                <div class="mt-14">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-display font-bold text-2xl text-gold-400">Saved Contact Columns</h3>
+                        <span id="contact-cards-count" class="text-xs font-semibold text-neutral-400"></span>
+                    </div>
+                    <div id="contact-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gold-500/20 text-center text-xs text-neutral-400">
+        <p class="font-display font-bold text-gold-400 tracking-widest mb-1">SANTHOSH • SANTHOSH THE JOD</p>
+        
+    </footer>
+
+    <!-- ==================== 10. ADMIN DASHBOARD MODAL ==================== -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-obsidian-900 border border-gold-500/40 shadow-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display font-bold text-2xl text-gold-400">Admin Dashboard</h2>
+                <button id="close-admin-btn" type="button" class="p-2 rounded-xl bg-obsidian-800 text-neutral-300 hover:text-gold-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="admin-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Display Name</label>
+                        <input id="adm-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Brand Name</label>
+                        <input id="adm-brand" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Profile Photo</label>
+                    <input id="adm-photo" type="file" accept="image/*" class="w-full text-xs text-neutral-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-gold-500 file:text-black file:font-bold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Biography</label>
+                    <textarea id="adm-bio" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">WhatsApp / Phone</label>
+                        <input id="adm-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Gmail</label>
+                        <input id="adm-gmail" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Instagram Handle</label>
+                        <input id="adm-instagram" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">YouTube Handle</label>
+                        <input id="adm-youtube" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Facebook ID</label>
+                        <input id="adm-facebook" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Telegram</label>
+                        <input id="adm-telegram" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">LinkedIn (Handle or URL)</label>
+                        <input id="adm-linkedin" type="text" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Academic Year</label>
+                        <input id="adm-edu-year" type="text" placeholder="e.g. 2024 - 2027" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Certifications</label>
+                        <input id="adm-edu-certs" type="text" placeholder="Comma separated" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Future Education</label>
+                    <input id="adm-edu-future" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Skills (Comma separated)</label>
+                    <input id="adm-skills" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-neutral-400 mb-1">Achievements (One per line)</label>
+                    <textarea id="adm-achievements" rows="3" placeholder="Add your genuine achievements..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-neutral-700 text-white text-sm focus:border-gold-500 outline-none resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-black font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition-all">
+                    Save All Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
+        <button id="close-lightbox-btn" type="button" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 text-white hover:bg-gold-500 hover:text-black transition-all">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full view" class="max-w-full max-h-[88vh] rounded-2xl border border-gold-500/40 object-contain">
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] px-5 py-3 rounded-xl bg-obsidian-900 border border-gold-500 text-gold-300 text-xs font-bold shadow-2xl translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'santhosh_site_v2';
+        const LEGACY_KEY = 'santhosh_master_site_v1';
+
+        const DEFAULT_DATA = {
+            name: 'SANTHOSH',
+            brand: 'SANTHOSH THE JOD',
+            tagline: 'DREAM BIG. CREATE BIGGER. BECOME LEGENDARY.',
+            bio: 'I am Santhosh, founder of the personal brand SANTHOSH THE JOD. Currently pursuing my Bachelor of Commerce (B.Com General) at Kamaraj College, Thoothukudi District, Tamil Nadu. I am passionate about technology, digital creativity, website development, gaming, content creation, and digital entrepreneurship.',
+            profilePhoto: '',
+            socials: {
+                phone: '+91 9566595775',
+                gmail: 'santhoshthejod@gmail.com',
+                instagram: 'og._.santhosh',
+                youtube: '@santhoshthejod',
+                facebook: 'santhosh51423',
+                telegram: 't.me/santhoshthejod',
+                linkedin: ''
+            },
+            education: {
+                degree: 'B.Com (General)',
+                college: 'Kamaraj College, Thoothukudi District, Tamil Nadu',
+                year: 'Current Student',
+                certs: '',
+                future: ''
+            },
+            skills: ['HTML', 'CSS', 'JavaScript', 'Creative Thinking', 'Digital Design', 'Content Creation', 'Technology Knowledge', 'Communication'],
+            achievements: [],
+            gallery: [],
+            contactCards: [
+                {
+                    id: 'cc-santhosh-default',
+                    photo: '',
+                    name: 'Santhosh',
+                    phone: '+91 9566595775',
+                    gmail: 'santhoshthejod@gmail.com',
+                    whatsapp: '+91 9566595775',
+                    instagram: 'og._.santhosh',
+                    note: 'SANTHOSH THE JOD • Official Contact'
+                }
+            ]
+        };
+
+
+        // ---- Helpers ----
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
+
+        // Compresses uploads so they fit in browser storage
+        class ImgReader {
+            readAsDataURL(file) {
+                const fr = new FileReader();
+                fr.onload = () => {
+                    const im = new Image();
+                    im.onload = () => {
+                        const k = Math.min(1, 1200 / Math.max(im.width, im.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+                        const ctx = c.getContext('2d');
+                        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+                        ctx.drawImage(im, 0, 0, c.width, c.height);
+                        this.result = c.toDataURL('image/jpeg', 0.82);
+                        if (this.onload) this.onload();
+                    };
+                    im.onerror = () => showToast('That file is not a readable image.');
+                    im.src = fr.result;
+                };
+                fr.readAsDataURL(file);
+            }
+        }
+
+        // Real 3D extrusion: stacked copies of the text pushed back on the Z axis
+        function extrude(el, text, depth = 12, step = 2) {
+            if (!el) return;
+            el.textContent = '';
+            el.classList.add('ext');
+            const front = document.createElement('span');
+            front.className = 'ext-front';
+            front.textContent = text;
+            el.appendChild(front);
+            for (let i = 1; i <= depth; i++) {
+                const b = document.createElement('span');
+                b.className = 'ext-back';
+                b.setAttribute('aria-hidden', 'true');
+                b.textContent = text;
+                b.style.transform = `translateZ(${-i * step}px)`;
+                b.style.color = `hsl(40 ${72 - i * 2}% ${36 - i * 1.5}%)`;
+                el.appendChild(b);
+            }
+        }
+
+        function init3DExtras() {
+            // Layered 3D brand coin
+            const face = document.querySelector('.coin-face');
+            if (face) {
+                const coin = document.createElement('div');
+                coin.className = 'coin';
+                for (let i = -4; i <= 4; i++) {
+                    const l = face.cloneNode(true);
+                    l.removeAttribute('class');
+                    l.style.transform = `translateZ(${i * 3}px)`;
+                    if (i !== 4) l.style.filter = `brightness(${0.45 + (i + 4) * 0.05})`;
+                    coin.appendChild(l);
+                }
+                face.replaceWith(coin);
+            }
+            // Floating gold shards with mouse parallax
+            const box = document.getElementById('hero-shards');
+            [[8, 20, 18], [88, 14, 26], [75, 70, 14], [18, 78, 22], [50, 8, 10], [92, 48, 12]].forEach(([x, y, sz], i) => {
+                const d = document.createElement('i');
+                d.className = 'shard';
+                d.style.cssText = `left:${x}%;top:${y}%;--s:${sz}px`;
+                d.dataset.d = (i % 3 + 1) * 14;
+                box.appendChild(d);
+            });
+            document.getElementById('home').addEventListener('mousemove', e => {
+                if (!is3DEnabled) return;
+                const px = e.clientX / innerWidth - 0.5, py = e.clientY / innerHeight - 0.5;
+                box.querySelectorAll('.shard').forEach(d => { d.style.translate = `${px * d.dataset.d}px ${py * d.dataset.d}px`; });
+            });
+            // 3D hover tilt with light glare on every card
+            if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.addEventListener('pointermove', e => {
+                    const c = e.target.closest && e.target.closest('.luxury-card');
+                    if (!c || !is3DEnabled) return;
+                    const r = c.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                    c.classList.add('glare');
+                    c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+                    c.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 10).toFixed(2)}deg) rotateY(${((x - 0.5) * 10).toFixed(2)}deg) translateY(-4px)`;
+                });
+                document.addEventListener('pointerout', e => {
+                    const c = e.target.closest && e.target.closest('.luxury-card');
+                    if (c && !c.contains(e.relatedTarget)) c.style.transform = '';
+                });
+            }
+            // Saved theme, Esc / backdrop to close dialogs
+            try { if (localStorage.getItem('santhosh_theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}
+            const lb = document.getElementById('lightbox-modal');
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { adminModal.classList.add('hidden'); lb.classList.add('hidden'); hideSplash(); } });
+            [adminModal, lb].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
+        }
+
+        let siteData = loadData();
+        let is3DEnabled = true;
+        let ccUploadedPhoto = '';
+        let editingCardId = null;
+        let pendingPhoto = '';
+
+        function loadData() {
+            try {
+                let raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                raw = raw.replace(/(santhosh)\s+master/gi, '$1').replace(/Add your certifications in Admin Edit|Editable in Admin Edit/g, '');
+                const d = JSON.parse(raw), base = structuredClone(DEFAULT_DATA);
+                return { ...base, ...d, socials: { ...base.socials, ...d.socials }, education: { ...base.education, ...d.education } };
+            } catch {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+            } catch {
+                showToast('Storage full! Try using a smaller photo.');
+            }
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                t.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Link builders
+        const toWhatsApp = (v) => v ? `https://wa.me/${v.replace(/\D/g, '')}` : '#';
+        const toInsta = (v) => !v ? '#' : (v.startsWith('http') ? v : `https://instagram.com/${v.replace(/^@/, '')}`);
+        const toYouTube = (v) => !v ? '#' : (v.startsWith('http') ? v : `https://youtube.com/${v.startsWith('@') ? v : '@' + v}`);
+        const toFacebook = (v) => !v ? '#' : (v.startsWith('http') ? v : `https://facebook.com/${v}`);
+        const toTelegram = (v) => !v ? '#' : (v.startsWith('http') ? v : `https://${v.replace(/^https?:\/\//, '')}`);
+        const toLinkedIn = (v) => !v ? '#' : (v.startsWith('http') ? v : `https://linkedin.com/in/${v}`);
+
+        function renderAll() {
+            extrude(document.getElementById('hero-name'), siteData.name, 12, 2);
+            document.getElementById('hero-brand-badge').textContent = siteData.brand;
+            document.getElementById('hero-tagline').textContent = siteData.tagline;
+            document.getElementById('about-bio').textContent = siteData.bio;
+
+            const heroImg = document.getElementById('hero-profile-img');
+            const heroPh = document.getElementById('hero-profile-placeholder');
+            if (siteData.profilePhoto) {
+                heroImg.src = siteData.profilePhoto;
+                heroImg.classList.remove('hidden');
+                heroPh.classList.add('hidden');
+            } else {
+                heroImg.classList.add('hidden');
+                heroPh.classList.remove('hidden');
+            }
+
+            renderSocials();
+            renderEducation();
+            renderSkills();
+            renderAchievements();
+            renderGallery();
+            renderContactCards();
+            refreshIcons();
+        }
+
+        function renderSocials() {
+            const s = siteData.socials;
+            const items = [
+                { name: 'WhatsApp', val: s.phone, href: toWhatsApp(s.phone), icon: 'message-circle' },
+                { name: 'Gmail', val: s.gmail, href: s.gmail ? `mailto:${s.gmail}` : '#', icon: 'mail' },
+                { name: 'Instagram', val: s.instagram ? '@' + s.instagram.replace(/^@/, '') : '', href: toInsta(s.instagram), icon: 'instagram' },
+                { name: 'YouTube', val: s.youtube, href: toYouTube(s.youtube), icon: 'youtube' },
+                { name: 'Facebook', val: s.facebook, href: toFacebook(s.facebook), icon: 'facebook' },
+                { name: 'Telegram', val: s.telegram, href: toTelegram(s.telegram), icon: 'send' },
+                { name: 'LinkedIn', val: s.linkedin, href: toLinkedIn(s.linkedin), icon: 'linkedin' }
+            ];
+
+            const strip = document.getElementById('hero-social-strip');
+            const grid = document.getElementById('socials-grid');
+            strip.innerHTML = '';
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                if (!item.val) return;
+                const isPlaceholder = !item.href || item.href === '#';
+                const a = document.createElement('a');
+                a.href = item.href;
+                if (!isPlaceholder && !item.href.startsWith('mailto:')) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+                a.title = item.name;
+                a.className = 'w-10 h-10 rounded-xl bg-obsidian-800 border border-gold-500/35 text-gold-400 flex items-center justify-center hover:bg-gold-500 hover:text-black transition-all';
+                a.innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4"></i>`;
+                strip.appendChild(a);
+
+                const card = document.createElement('a');
+                card.href = item.href;
+                if (!isPlaceholder && !item.href.startsWith('mailto:')) {
+                    card.target = '_blank';
+                    card.rel = 'noopener noreferrer';
+                }
+                card.className = 'p-5 rounded-2xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card flex items-center gap-4';
+                card.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 text-gold-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-sm text-gold-400">${esc(item.name)}</h3>
+                        <p class="text-xs text-neutral-300 text-muted truncate">${item.val || 'Click to configure'}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderEducation() {
+            const e = siteData.education;
+            document.getElementById('education-grid').innerHTML = `
+                <div class="p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/30 luxury-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 rounded-xl bg-gold-500/15 text-gold-400"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-gold-400">${esc(e.degree)}</h3>
+                            <p class="text-xs text-neutral-400">${esc(e.year)}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-200 font-medium">${esc(e.college)}</p>
+                </div>
+                <div class="p-6 sm:p-8 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/30 luxury-card space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-gold-500/15 text-gold-400"><i data-lucide="award" class="w-6 h-6"></i></div>
+                        <h3 class="font-display font-bold text-xl text-gold-400">Certifications &amp; Future</h3>
+                    </div>
+                    ${e.certs ? `<p class="text-sm text-neutral-300 text-muted"><strong class="text-gold-400">Certifications:</strong> ${esc(e.certs)}</p>` : ''}
+                    ${e.future ? `<p class="text-sm text-neutral-300 text-muted"><strong class="text-gold-400">Future Education:</strong> ${esc(e.future)}</p>` : ''}
+                </div>
+            `;
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById('skills-grid');
+            grid.innerHTML = (siteData.skills || []).map(skill => `
+                <div class="p-4 rounded-2xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card text-center">
+                    <span class="font-semibold text-xs sm:text-sm text-gold-300">${esc(skill)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const grid = document.getElementById('achievements-grid');
+            if (!siteData.achievements || !siteData.achievements.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 rounded-2xl border border-dashed border-gold-500/30 text-sm text-neutral-400">No achievements added yet. Open <strong>Admin Edit</strong> to add your genuine achievements.</div>`;
+                return;
+            }
+            grid.innerHTML = siteData.achievements.map(a => `
+                <div class="p-5 rounded-2xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card flex items-start gap-3">
+                    <i data-lucide="trophy" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                    <p class="text-sm text-neutral-200">${esc(a)}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!siteData.gallery || !siteData.gallery.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-3xl border border-dashed border-gold-500/30 text-sm text-neutral-400">No photos uploaded yet. Click <strong>Upload Photo</strong> to add images to your gallery.</div>`;
+                return;
+            }
+            grid.innerHTML = siteData.gallery.map((img, i) => `
+                <div class="relative group rounded-2xl overflow-hidden bg-obsidian-900 border border-gold-500/25 aspect-square">
+                    <img src="${img}" alt="Gallery photo ${i+1}" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-300" data-view="${i}">
+                    <button type="button" data-del-img="${i}" title="Delete" class="absolute top-2 right-2 p-2 rounded-lg bg-black/70 text-red-400 hover:bg-red-600 hover:text-white transition-all">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('[data-view]').forEach(el => {
+                el.onclick = () => {
+                    document.getElementById('lightbox-img').src = siteData.gallery[el.dataset.view];
+                    document.getElementById('lightbox-modal').classList.remove('hidden');
+                };
+            });
+            grid.querySelectorAll('[data-del-img]').forEach(btn => {
+                btn.onclick = () => {
+                    siteData.gallery.splice(Number(btn.dataset.delImg), 1);
+                    saveData();
+                    renderGallery();
+                    refreshIcons();
+                    showToast('Photo removed from gallery.');
+                };
+            });
+        }
+
+        document.getElementById('gallery-upload-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new ImgReader();
+            reader.onload = () => {
+                siteData.gallery.unshift(reader.result);
+                saveData();
+                renderGallery();
+                refreshIcons();
+                showToast('Photo added to gallery!');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        };
+
+        document.getElementById('close-lightbox-btn').onclick = () => {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        };
+
+        // Contact Tabs
+        const tabBuilder = document.getElementById('contact-tab-builder');
+        const tabMessage = document.getElementById('contact-tab-message');
+        const cardForm = document.getElementById('contact-card-form');
+        const msgForm = document.getElementById('contact-form');
+
+        tabBuilder.onclick = () => {
+            cardForm.classList.remove('hidden');
+            msgForm.classList.add('hidden');
+            tabBuilder.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-gold-600 to-gold-400 text-black transition-all';
+            tabMessage.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-gold-400 transition-all';
+        };
+        tabMessage.onclick = () => {
+            msgForm.classList.remove('hidden');
+            cardForm.classList.add('hidden');
+            tabMessage.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-gold-600 to-gold-400 text-black transition-all';
+            tabBuilder.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-gold-400 transition-all';
+        };
+
+        document.getElementById('cc-photo-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new ImgReader();
+            reader.onload = () => {
+                ccUploadedPhoto = reader.result;
+                document.getElementById('cc-photo-preview').src = ccUploadedPhoto;
+                document.getElementById('cc-photo-preview').classList.remove('hidden');
+                document.getElementById('cc-photo-icon').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function resetCardForm() {
+            cardForm.reset();
+            ccUploadedPhoto = '';
+            editingCardId = null;
+            document.getElementById('cc-photo-preview').classList.add('hidden');
+            document.getElementById('cc-photo-icon').classList.remove('hidden');
+            document.getElementById('cc-submit-label').textContent = 'Submit & Create Column';
+            document.getElementById('cc-edit-badge').classList.add('hidden');
+            document.getElementById('cc-cancel-edit').classList.add('hidden');
+        }
+        document.getElementById('cc-cancel-edit').onclick = resetCardForm;
+
+        cardForm.onsubmit = (e) => {
+            e.preventDefault();
+            const entry = {
+                id: editingCardId || ('cc-' + Date.now()),
+                photo: ccUploadedPhoto,
+                name: document.getElementById('cc-name').value.trim(),
+                phone: document.getElementById('cc-phone').value.trim(),
+                gmail: document.getElementById('cc-gmail').value.trim(),
+                whatsapp: document.getElementById('cc-whatsapp').value.trim(),
+                instagram: document.getElementById('cc-instagram').value.trim(),
+                note: document.getElementById('cc-note').value.trim()
+            };
+            if (editingCardId) {
+                const idx = siteData.contactCards.findIndex(c => c.id === editingCardId);
+                if (idx !== -1) siteData.contactCards[idx] = entry;
+                showToast('Contact card updated!');
+            } else {
+                siteData.contactCards.unshift(entry);
+                showToast('New Contact Info Column added!');
+            }
+            saveData();
+            renderContactCards();
+            resetCardForm();
+            refreshIcons();
+        };
+
+        function renderContactCards() {
+            const grid = document.getElementById('contact-cards-grid');
+            const list = siteData.contactCards || [];
+            document.getElementById('contact-cards-count').textContent = `${list.length} ${list.length === 1 ? 'card' : 'cards'}`;
+
+            grid.innerHTML = list.map(c => `
+                <div class="p-6 rounded-3xl bg-obsidian-900 surface-card border border-gold-500/25 luxury-card flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            ${c.photo
+                                ? `<img src="${c.photo}" alt="${esc(c.name)}" class="w-16 h-16 rounded-2xl object-cover border border-gold-500/50 shrink-0">`
+                                : `<div class="w-16 h-16 rounded-2xl bg-black border border-gold-500/40 flex items-center justify-center shrink-0"><span class="font-display font-black text-xl text-gold-400">${(c.name || 'S')[0].toUpperCase()}</span></div>`
+                            }
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-lg text-gold-400 truncate">${esc(c.name)}</h4>
+                                ${c.note ? `<p class="text-xs text-neutral-400">${esc(c.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="space-y-2 pt-3 border-t border-gold-500/15 text-xs">
+                            ${c.phone ? `<a href="tel:${esc(c.phone)}" class="flex items-center gap-2 hover:text-gold-400"><i data-lucide="phone" class="w-4 h-4 text-gold-400"></i>${esc(c.phone)}</a>` : ''}
+                            ${c.gmail ? `<a href="mailto:${esc(c.gmail)}" class="flex items-center gap-2 hover:text-gold-400"><i data-lucide="mail" class="w-4 h-4 text-gold-400"></i>${esc(c.gmail)}</a>` : ''}
+                            ${c.whatsapp ? `<a href="${toWhatsApp(c.whatsapp)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-gold-400"><i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>WhatsApp: ${esc(c.whatsapp)}</a>` : ''}
+                            ${c.instagram ? `<a href="${toInsta(c.instagram)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-gold-400"><i data-lucide="instagram" class="w-4 h-4 text-gold-400"></i>${esc(c.instagram)}</a>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" data-edit-cc="${c.id}" class="flex-1 py-2 rounded-xl bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold hover:bg-gold-500 hover:text-black transition-all">Edit</button>
+                        <button type="button" data-del-cc="${c.id}" class="flex-1 py-2 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-xs font-bold hover:bg-red-800 hover:text-white transition-all">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('[data-edit-cc]').forEach(btn => {
+                btn.onclick = () => {
+                    const c = list.find(x => x.id === btn.dataset.editCc);
+                    if (!c) return;
+                    editingCardId = c.id;
+                    ccUploadedPhoto = c.photo || '';
+                    document.getElementById('cc-name').value = c.name;
+                    document.getElementById('cc-phone').value = c.phone;
+                    document.getElementById('cc-gmail').value = c.gmail;
+                    document.getElementById('cc-whatsapp').value = c.whatsapp;
+                    document.getElementById('cc-instagram').value = c.instagram;
+                    document.getElementById('cc-note').value = c.note;
+                    if (ccUploadedPhoto) {
+                        document.getElementById('cc-photo-preview').src = ccUploadedPhoto;
+                        document.getElementById('cc-photo-preview').classList.remove('hidden');
+                        document.getElementById('cc-photo-icon').classList.add('hidden');
+                    }
+                    if (!ccUploadedPhoto) { document.getElementById('cc-photo-preview').classList.add('hidden'); document.getElementById('cc-photo-icon').classList.remove('hidden'); }
+                    document.getElementById('cc-submit-label').textContent = 'Update Contact Card';
+                    document.getElementById('cc-edit-badge').classList.remove('hidden');
+                    document.getElementById('cc-cancel-edit').classList.remove('hidden');
+                    tabBuilder.click();
+                    cardForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+            });
+            grid.querySelectorAll('[data-del-cc]').forEach(btn => {
+                btn.onclick = () => {
+                    siteData.contactCards = siteData.contactCards.filter(x => x.id !== btn.dataset.delCc);
+                    saveData();
+                    renderContactCards();
+                    refreshIcons();
+                    showToast('Contact card deleted.');
+                };
+            });
+        }
+
+        msgForm.onsubmit = (e) => {
+            e.preventDefault();
+            const [n, em, sub, body] = msgForm.querySelectorAll('input,textarea');
+            const to = siteData.socials.gmail;
+            if (!to) { showToast('No email address is set yet.'); return; }
+            location.href = `mailto:${to}?subject=${encodeURIComponent(sub.value)}&body=${encodeURIComponent(body.value + '\n\nFrom: ' + n.value + ' (' + em.value + ')')}`;
+            showToast('Opening your email app...');
+            msgForm.reset();
+        };
+
+        // Admin Modal
+        const adminModal = document.getElementById('admin-modal');
+        document.getElementById('open-admin-btn').onclick = () => {
+            document.getElementById('adm-name').value = siteData.name;
+            document.getElementById('adm-brand').value = siteData.brand;
+            document.getElementById('adm-bio').value = siteData.bio;
+            document.getElementById('adm-phone').value = siteData.socials.phone;
+            document.getElementById('adm-gmail').value = siteData.socials.gmail;
+            document.getElementById('adm-instagram').value = siteData.socials.instagram;
+            document.getElementById('adm-youtube').value = siteData.socials.youtube;
+            document.getElementById('adm-facebook').value = siteData.socials.facebook;
+            document.getElementById('adm-telegram').value = siteData.socials.telegram;
+            document.getElementById('adm-linkedin').value = siteData.socials.linkedin;
+            document.getElementById('adm-edu-year').value = siteData.education.year;
+            document.getElementById('adm-edu-certs').value = siteData.education.certs;
+            document.getElementById('adm-edu-future').value = siteData.education.future;
+            pendingPhoto = '';
+            document.getElementById('adm-skills').value = siteData.skills.join(', ');
+            document.getElementById('adm-achievements').value = siteData.achievements.join('\n');
+            adminModal.classList.remove('hidden');
+        };
+        document.getElementById('close-admin-btn').onclick = () => adminModal.classList.add('hidden');
+
+        document.getElementById('adm-photo').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new ImgReader();
+            reader.onload = () => { pendingPhoto = reader.result; };
+            reader.readAsDataURL(file);
+        };
+
+        document.getElementById('admin-form').onsubmit = (e) => {
+            e.preventDefault();
+            siteData.name = document.getElementById('adm-name').value.trim() || DEFAULT_DATA.name;
+            siteData.brand = document.getElementById('adm-brand').value.trim() || DEFAULT_DATA.brand;
+            siteData.bio = document.getElementById('adm-bio').value.trim();
+            siteData.socials = {
+                phone: document.getElementById('adm-phone').value.trim(),
+                gmail: document.getElementById('adm-gmail').value.trim(),
+                instagram: document.getElementById('adm-instagram').value.trim(),
+                youtube: document.getElementById('adm-youtube').value.trim(),
+                facebook: document.getElementById('adm-facebook').value.trim(),
+                telegram: document.getElementById('adm-telegram').value.trim(),
+                linkedin: document.getElementById('adm-linkedin').value.trim()
+            };
+            siteData.education.year = document.getElementById('adm-edu-year').value.trim();
+            siteData.education.certs = document.getElementById('adm-edu-certs').value.trim();
+            siteData.education.future = document.getElementById('adm-edu-future').value.trim();
+            if (pendingPhoto) { siteData.profilePhoto = pendingPhoto; pendingPhoto = ''; }
+            siteData.skills = document.getElementById('adm-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+            siteData.achievements = document.getElementById('adm-achievements').value.split('\n').map(s => s.trim()).filter(Boolean);
+            saveData();
+            renderAll();
+            adminModal.classList.add('hidden');
+            showToast('Website updated successfully!');
+        };
+
+        // Dark / Light Mode & Mobile Menu
+        document.getElementById('theme-toggle-btn').onclick = () => {
+            document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('santhosh_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch {}
+        };
+        document.getElementById('mobile-menu-btn').onclick = () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // 3D Tilt Controller
+        function setup3DTilt(id, max = 14) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const move = (cx, cy) => {
+                if (!is3DEnabled) return;
+                const r = el.getBoundingClientRect();
+                const x = (cx - r.left) / r.width - 0.5;
+                const y = (cy - r.top) / r.height - 0.5;
+                el.style.setProperty('--gx', ((x + 0.5) * 100) + '%'); el.style.setProperty('--gy', ((y + 0.5) * 100) + '%');
+                el.classList.remove('is-resetting');
+                el.style.transform = `rotateX(${(-y * max * 2).toFixed(2)}deg) rotateY(${(x * max * 2).toFixed(2)}deg)`;
+            };
+            const reset = () => {
+                el.classList.add('is-resetting');
+                el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            };
+            el.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+            el.addEventListener('mouseleave', reset);
+            el.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            el.addEventListener('touchend', reset);
+        }
+        function resetAll3D() {
+            ['hero-3d-card', 'hero-photo-3d', 'brand-emblem-3d'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.classList.add('is-resetting'); el.style.transform = 'rotateX(0deg) rotateY(0deg)'; }
+            });
+        }
+        document.getElementById('toggle-3d-btn').onclick = () => {
+            is3DEnabled = !is3DEnabled;
+            document.getElementById('toggle-3d-label').textContent = `3D View: ${is3DEnabled ? 'ON' : 'OFF'}`;
+            if (!is3DEnabled) resetAll3D();
+        };
+        document.getElementById('reset-3d-btn').onclick = resetAll3D;
+
+        // Intro Splash Timer
+        const splash = document.getElementById('intro-splash');
+        const hideSplash = () => splash.classList.add('fade-out');
+        document.getElementById('skip-intro-btn').onclick = hideSplash;
+
+        window.onload = () => {
+            extrude(document.getElementById('intro-word'), 'SANTHOSH', 22, 2.5);
+            renderAll();
+            init3DExtras();
+            setup3DTilt('hero-3d-card', 10);
+            setup3DTilt('hero-photo-3d', 14);
+            setup3DTilt('brand-emblem-3d', 16);
+            setTimeout(hideSplash, 2500);
+        };
+    </script>
+</body>
+</html>
